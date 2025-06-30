@@ -10,6 +10,15 @@
 #  - note that fastsim path is correctly set
 #g++ process_nano.cpp  `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano.exe
 g++  process_nano.cpp JetCorrectorParameters.cpp FactorizedJetCorrector.cpp SimpleJetCorrector.cpp JetCorrectionUncertainty.cpp SimpleJetCorrectionUncertainty.cpp BTagCalibrationStandalone.cpp `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano.exe
+################################ CG
+#for i in $(seq 1 18); do
+#    cpp_file="./split_process_nano/process_nano_${i}.cpp"
+#    exe_file="process_nano_${i}.exe"
+#    echo "Compiling $cpp_file -> $exe_file"
+#    g++ "$cpp_file" JetCorrectorParameters.cpp FactorizedJetCorrector.cpp SimpleJetCorrector.cpp JetCorrectionUncertainty.cpp SimpleJetCorrectionUncertainty.cpp BTagCalibrationStandalone.cpp -I. `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o "$exe_file"
+#done
+
+################################### CG
 g++ skim.cpp  `root-config --cflags --glibs` -o skim.exe
 g++ norm_weights.cpp  `root-config --cflags --glibs` -o norm_weights.exe
 

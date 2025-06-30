@@ -64,7 +64,6 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
 {
   // 
   filenumber++; 
-
   //
 //  int year    = 0;
   char First_ = '/'; 
@@ -76,8 +75,9 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   tag           = tag.Remove(0,idxRemov);
   Int_t idxFirst = tag.First(First_);
   tag           = tag.Remove(0,idxFirst+1);
-  
+
   cout<< "TAG             : " <<tag<< endl;
+
 
   cout << " year: " << year << endl;
   bool isData = false;
@@ -237,7 +237,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Int_t   GenPart_status[500];
   Int_t   GenPart_statusFlags[500];
   // leptons   // 25 -> 100 for testing
-  UInt_t  nElectron=0;  
+  Int_t  nElectron=0;  // CG, Originally UInt_t
   Float_t Electron_pt[100];         
   Float_t Electron_eta[100];  
   Float_t Electron_phi[100]; 
@@ -253,7 +253,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Float_t   Electron_pfRelIso03_all[100];   
   Int_t   Electron_vidNestedWPBitmap[100];   
   //Int_t   Electron_vidNestedWPBitmapSpring15[100];   
-  UInt_t  nMuon=0;  
+  Int_t  nMuon=0; // CG changed, originally, UInt_t 
   Float_t Muon_pt[100]; 
   Float_t Muon_eta[100];  
   Float_t Muon_phi[100]; 
@@ -266,7 +266,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Int_t   Muon_pdgId[100];   
   Float_t   Muon_miniPFRelIso_all[100];   
   // jets
-  UInt_t     nJet=0;  
+  Int_t     nJet=0;			// CG, Originally UInt_t, but for 22-sep, Int_t is correct  
   Float_t    Jet_pt[100];
   Float_t    Jet_eta[100];
   Float_t    Jet_phi[100];
@@ -279,7 +279,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Float_t    Jet_qgl[100];
   Float_t    Jet_pt_jerUp[100];
   Float_t    Jet_pt_jerDown[100];
-  Int_t      Jet_jetId[100];
+  UInt_t      Jet_jetId[100];		// CG, Originally Int_t, but for 22-sep, UInt_t is correct
   Int_t      Jet_nElectrons[100];
   Int_t      Jet_nMuons[100];
   Int_t      Jet_hadronFlavour[100];
@@ -437,7 +437,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   TString outputfile = (dynamic_cast<TObjString*>(tokens->At(tokens->GetEntries()-1)))->GetString();
   outputfile.ReplaceAll(".root", Form("_fatjetbaby_%s.root", samplename.Data()));
 
-  TFile *babyFile_ = new TFile("/data3/nanoprocessing/Running/"+outputfile, "RECREATE");
+  TFile *babyFile_ = new TFile("/data3/trigeff_test/Running/"+outputfile, "RECREATE");
   babyFile_->cd();
   TTree *babyTree_ = new TTree("tree", "baby ntuple from nanoaod");
 
@@ -755,7 +755,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
       cout << " ...... " << ievt << "/" << nentries << " processed (file number = " << filenumber << "/" << nfiles << ")" << endl; 
     }
 
-    /*for(int i = 0; i < jets_pt.size(); i++)
+    /*for(int i = 0; i < jets_pt.size(); i++) 
 	cout<< "jets_pt: " << jets_pt[i] << endl;
 
     for(int i = 0; i < jets_hflavor.size(); i++ )
@@ -1675,11 +1675,11 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   cout << "... transferring output file" << endl;
   //cout << Form("... xrdcp %s %s", outputfile.Data(), outputdir.Data()) << endl;  //for KISTI server
   //gSystem->Exec(Form("xrdcp %s %s", outputfile.Data(), outputdir.Data()));  // for KISTI server
-  cout << Form("... cp /data3/nanoprocessing/Running/%s %s", outputfile.Data(), outputdir.Data()) << endl;  // for KoreaUniv server
-  gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s %s", outputfile.Data(), outputdir.Data()));  // for KoreaUniv server
-  cout << Form("rm /data3/nanoprocessing/Running/%s", outputfile.Data()) << endl;  
+  cout << Form("... cp /data3/trigeff_test/Running/%s %s", outputfile.Data(), outputdir.Data()) << endl;  // for KoreaUniv server
+  gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s %s", outputfile.Data(), outputdir.Data()));  // for KoreaUniv server
+  cout << Form("rm /data3/trigeff_test/Running/%s", outputfile.Data()) << endl;  
   cout << "outputfile.Data(): " << outputfile.Data() << endl;
-  gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", outputfile.Data()));  
+  gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", outputfile.Data()));  
 
 //  delete babyTree_;
 //  delete babyFile_;

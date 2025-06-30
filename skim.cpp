@@ -105,9 +105,9 @@ void skimfile(TString year, TString process, TString skim)
   
   // make output file
   vector<TString> files; files.clear();
-  files = getFileListFromFile(Form("flist/processed/%s/flist_%s.txt", year.Data(), process.Data()));
+  files = getFileListFromFile(Form("flist/processed/%s/flist_%s.txt", year.Data(), process.Data())); 
 
-  for(int i=0; i<files.size(); i++) {
+  for(int i=0; i<files.size(); i++) { // files.size() 
 
     TChain *ch = new TChain("tree");
     ch->Add(files.at(i));
@@ -117,7 +117,7 @@ void skimfile(TString year, TString process, TString skim)
     TString filename = (dynamic_cast<TObjString*>(tokens->At(tokens->GetEntries()-1)))->GetString();
     filename.ReplaceAll(".root", Form("_%s_%s.root", "skimmed", skim.Data()));
 
-    TFile *outputfile = new TFile("/data3/nanoprocessing/Running/"+filename, "recreate");
+    TFile *outputfile = new TFile("/data3/trigeff_test/Running/"+filename, "recreate");
     TTree *ctree = ch->CopyTree(skimcut);
     outputfile->cd();
 
@@ -126,8 +126,8 @@ void skimfile(TString year, TString process, TString skim)
     if(p==0) {
       cout << "GetEntries() = 0" << endl;
       outputfile->Close();
-      cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-      gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+      cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+      gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
 
       continue;
     }
@@ -201,10 +201,10 @@ void skimfile(TString year, TString process, TString skim)
     }
     else if(skim=="trig") {
       cout << "... transferring output file" << endl;
-      cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_singlemu_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-      gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_singlemu_data/%s/%s", filename.Data(), year.Data(), process.Data()));
-      cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-      gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_250402_trigeff_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_250402_trigeff_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+      cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+      gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
 
     }
     else if(skim=="hem") {
