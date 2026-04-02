@@ -150,7 +150,7 @@ void copy_onefile(TString inputfile)
   TString filename = (dynamic_cast<TObjString*>(tokens->At(tokens->GetEntries()-1)))->GetString();
   filename.ReplaceAll(".root", "_norm.root");
 
-  TFile *newfile= new TFile("/data3/nanoprocessing/Running/"+filename, "recreate");
+  TFile *newfile= new TFile("/data3/trigeff_test/Running/"+filename, "recreate");
   // remove branches
   ch.SetBranchStatus("w_btag_dcsv", 		0);
   ch.SetBranchStatus("w_isr", 	    		0);
@@ -182,7 +182,7 @@ void norm_onefile(TString inputfile, TString year, TString process, TString skim
   TString filename = (dynamic_cast<TObjString*>(tokens->At(tokens->GetEntries()-1)))->GetString();
   filename.ReplaceAll(".root", "_norm.root");
 
-  TFile *file_new = new TFile("/data3/nanoprocessing/Running/"+filename, "update");
+  TFile *file_new = new TFile("/data3/trigeff_test/Running/"+filename, "update");
   file_new->cd();
   TTree *tree_new = (TTree*)file_new->Get("tree");
 
@@ -371,9 +371,16 @@ void norm_onefile(TString inputfile, TString year, TString process, TString skim
     gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
   }
   else { // mc
+    /*if(skim=="rpvfitnbge0") {
+      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/norm_260204/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;  
+      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/norm_260204/%s/%s", filename.Data(), year.Data(), process.Data()));
+    }*/
     if(skim=="rpvfitnbge0") {
-      cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/norm_250110/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;  
-      gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/norm_250110/%s/%s", filename.Data(), year.Data(), process.Data()));
+      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/norm_260204_rpvfitnbge0_mc/%s/%s/%s",filename.Data(), year.Data(), process.Data(), filename.Data()) << endl;
+      gSystem->Exec(Form("mkdir -p /data3/trigeff_test/norm_260204_rpvfitnbge0_mc/%s/%s", year.Data(), process.Data()));
+      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/norm_260204_rpvfitnbge0_mc/%s/%s/%s", filename.Data(), year.Data(), process.Data(), filename.Data()));
+//      cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+//      gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
     }
     else if(skim=="dy") {
       cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/norm_241201_dy/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;  
@@ -387,8 +394,8 @@ void norm_onefile(TString inputfile, TString year, TString process, TString skim
       cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/norm_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;  
       gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/norm_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()));
     }
-    cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-    gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+    cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+    gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
   }
 }
 

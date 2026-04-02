@@ -44,7 +44,7 @@ std::vector<int> getLepSFBin(TH2F *hist, const bool elmu, const float pt, const 
       binx = hist->GetXaxis()->FindBin(pt_);
       biny = hist->GetYaxis()->FindBin(abs(eta_));
     }
-    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"){
+    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"||year=="2023"||year=="2024"){
       binx = hist->GetXaxis()->FindBin(abs(eta_));
       biny = hist->GetYaxis()->FindBin(pt_);
     }
@@ -87,7 +87,7 @@ std::vector<float> getLepSF(TFile *f, const bool elmu, const float pt, const flo
       ret_SF    = w_iso*w_id;
       ret_err   = w_iso*w_id*sqrt(pow((err_iso/w_iso),2)+pow((err_id/w_id),2));
     }
-    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"){
+    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"||year=="2023"){
       SF = (TH2F*)f->Get("EGamma_SF2D");
       bin = getLepSFBin(SF,elmu,pt,eta,year);
       ret_SF  = SF->GetBinContent(bin.at(0),bin.at(1));
@@ -110,7 +110,7 @@ std::vector<float> getLepSF(TFile *f, const bool elmu, const float pt, const flo
       ret_SF        = SF->GetBinContent(bin.at(0),bin.at(1));
       ret_err       = SF->GetBinError(bin.at(0),bin.at(1));
     }
-    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"){
+    else if(year=="UL2016_preVFP"||year=="UL2016"||year=="UL2017"||year=="UL2018"||year=="2023"||year=="2024"){
       SF = (TH2F*)f->Get("NUM_RazorPass_DEN_genTracks_abseta_pt");
       bin = getLepSFBin(SF,elmu,pt,eta,year);
       ret_SF  = SF->GetBinContent(bin.at(0),bin.at(1));

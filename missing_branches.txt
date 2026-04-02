@@ -1,0 +1,30 @@
+Branches missing in NanoAODv12 compared to NanoAODv9 during the upgrade
+
+
+Missing branches:
+
+- Electron_mvaFall17V2noIso_WP90
+
+- FatJet_deepTagMD_TvsQCD
+- FatJet_deepTag_TvsQCD
+
+- HLT_PFHT900
+
+- Jet_btagCSVV2
+- Jet_btagDeepB
+- Jet_m
+- Jet_pt_jerDown
+- Jet_pt_jerUp
+- Jet_qgl
+
+- L1PreFiringWeight_Dn
+- L1PreFiringWeight_ECAL_Dn
+- L1PreFiringWeight_ECAL_Nom
+- L1PreFiringWeight_ECAL_Up
+- L1PreFiringWeight_Nom
+- L1PreFiringWeight_Up
+
+- btagWeight_CSVV2
+- btagWeight_DeepCSVB
+
+- fixedGridRhoFastjetAll

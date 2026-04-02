@@ -104,6 +104,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
     else if(year=="UL2016")f_btef = new TFile("btagEfficiency/ultralegacy/ptetabinned/"+year+"/btagEfficiency_"+samplename+"_"+year+".root","READ");
     else if(year=="UL2017")f_btef = new TFile("btagEfficiency/ultralegacy/ptetabinned/"+year+"/btagEfficiency_"+samplename+"_"+year+".root","READ");
     else if(year=="UL2018")f_btef = new TFile("btagEfficiency/ultralegacy/ptetabinned/"+year+"/btagEfficiency_"+samplename+"_"+year+".root","READ");
+    else if(year=="2022")f_btef = new TFile("btagEfficiency/ultralegacy/ptetabinned/"+year+"/btagEfficiency_"+samplename+"_"+year+".root","READ");
     cout << "btagEfficiency file: " << f_btef->GetName() << endl;
   }
 
@@ -226,6 +227,8 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Float_t     L1PreFiringWeight_Muon_Nom = 1;
   //LHE Scale Weight
   Float_t     LHEScaleWeight[9];
+  Float_t     LHEPdfWeight[200]; 	// CG, 260204
+  UInt_t      nLHEPdfWeight = 0;	// CG, 260204
   // MC 
   UInt_t  nGenPart=0;
   Float_t GenPart_eta[500];  
@@ -237,9 +240,10 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Int_t   GenPart_status[500];
   Int_t   GenPart_statusFlags[500];
   // leptons   // 25 -> 100 for testing
-  Int_t  nElectron=0;  // CG, Originally UInt_t
+  UInt_t  nElectron=0;  		// CG, Originally UInt_t
   Float_t Electron_pt[100];         
   Float_t Electron_eta[100];  
+  Float_t Electron_deltaEtaSC[100];	// CG, 260204
   Float_t Electron_phi[100]; 
   Float_t Electron_mass[100]; 
   Float_t Electron_dz[100];
@@ -253,7 +257,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Float_t   Electron_pfRelIso03_all[100];   
   Int_t   Electron_vidNestedWPBitmap[100];   
   //Int_t   Electron_vidNestedWPBitmapSpring15[100];   
-  Int_t  nMuon=0; // CG changed, originally, UInt_t 
+  UInt_t  nMuon=0; // CG changed, originally, UInt_t 
   Float_t Muon_pt[100]; 
   Float_t Muon_eta[100];  
   Float_t Muon_phi[100]; 
@@ -266,7 +270,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Int_t   Muon_pdgId[100];   
   Float_t   Muon_miniPFRelIso_all[100];   
   // jets
-  Int_t     nJet=0;			// CG, Originally UInt_t, but for 22-sep, Int_t is correct  
+  UInt_t     nJet=0;			// CG, Originally UInt_t, but for 22-sep, Int_t is correct  
   Float_t    Jet_pt[100];
   Float_t    Jet_eta[100];
   Float_t    Jet_phi[100];
@@ -279,7 +283,8 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   Float_t    Jet_qgl[100];
   Float_t    Jet_pt_jerUp[100];
   Float_t    Jet_pt_jerDown[100];
-  UInt_t      Jet_jetId[100];		// CG, Originally Int_t, but for 22-sep, UInt_t is correct
+//  UInt_t      Jet_jetId[100];		// CG, Originally Int_t, but for 22-sep, UInt_t is correct
+  Int_t      Jet_jetId[100];		// CG, Originally Int_t, but for 22-sep, UInt_t is correct
   Int_t      Jet_nElectrons[100];
   Int_t      Jet_nMuons[100];
   Int_t      Jet_hadronFlavour[100];
@@ -327,6 +332,8 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   }
   if(!isData){
     tree->SetBranchAddress("LHEScaleWeight",  &LHEScaleWeight);
+    tree->SetBranchAddress("LHEPdfWeight", LHEPdfWeight);	// CG, 260204
+    tree->SetBranchAddress("nLHEPdfWeight", &nLHEPdfWeight);	// CG, 260204
     tree->SetBranchAddress("LHE_HTIncoming",  &LHE_HTIncoming);
     tree->SetBranchAddress("Pileup_nTrueInt", &Pileup_nTrueInt);
     tree->SetBranchAddress("Pileup_nPU",      &Pileup_nPU);
@@ -360,6 +367,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   tree->SetBranchAddress("nElectron",           &nElectron);
   tree->SetBranchAddress("Electron_pt",         &Electron_pt);
   tree->SetBranchAddress("Electron_eta",        &Electron_eta);
+  tree->SetBranchAddress("Electron_deltaEtaSC", Electron_deltaEtaSC);	// CG, 260204
   tree->SetBranchAddress("Electron_phi",        &Electron_phi);
   tree->SetBranchAddress("Electron_mass",       &Electron_mass);
   tree->SetBranchAddress("Electron_dxy",        &Electron_dxy);
@@ -476,7 +484,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   int nisr          =0;
   bool stitch_ht    =true;
 
-  //std::vector<float> w_pdf;
+  std::vector<float> w_pdf;	// CG, 260204
   //float eff_trig;
   int npv           =-1;
   int ntrupv        =-1;
@@ -528,6 +536,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   //int nvels;
   std::vector<float> els_pt;
   std::vector<float> els_eta;
+  std::vector<float> els_deltaEtaSC;	// CG, 260204
   //std::vector<float> els_sceta;
   std::vector<float> els_phi;
   std::vector<bool>  els_sigid;
@@ -640,6 +649,8 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   babyTree_->Branch("isr_norm",		 &isr_norm);
   babyTree_->Branch("nisr",		 &nisr);
   babyTree_->Branch("matched",	         &matched);
+  babyTree_->Branch("w_pdf",	         &w_pdf);	// CG, 260204
+
   // leptons 
   babyTree_->Branch("nleps",             &nleps);    
   babyTree_->Branch("leps_pt",           &leps_pt);    
@@ -658,6 +669,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
   babyTree_->Branch("nels",              &nels);    
   babyTree_->Branch("els_pt",            &els_pt);    
   babyTree_->Branch("els_eta",           &els_eta);    
+  babyTree_->Branch("els_deltaEtaSC",    &els_deltaEtaSC);    // CG, 260204
   babyTree_->Branch("els_phi",           &els_phi);    
   babyTree_->Branch("els_sigid",         &els_sigid);    
   babyTree_->Branch("els_spr15_sigid",   &els_spr15_sigid);    
@@ -785,6 +797,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
     w_btag_csv    =    1;
     w_btag_dcsv   =    1;
     w_pu          =    1;
+    w_pdf.clear();	// CG, 260204
     // leptons 
     nleps      =   0;           
     leps_pt.clear();         
@@ -803,6 +816,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
     nels       =   0;           
     els_pt.clear();         
     els_eta.clear();          
+    els_deltaEtaSC.clear();	// CG, 260204
     els_phi.clear();          
     els_sigid.clear();          
     els_spr15_sigid.clear();          
@@ -890,6 +904,10 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
     ntrupv = Pileup_nPU;
     ntrupv_mean  = Pileup_nTrueInt;
     lhe_ht = LHE_HTIncoming;
+    
+    for (int i = 0; i < 103; i++){
+	    w_pdf.push_back(LHEPdfWeight[i]);
+    }	// CG, 260204
 
     if(!isData && (year=="2016" || year=="2017" || year=="UL2016_preVFP" || year=="UL2016" || year=="UL2017")){
       l1pre_nom = L1PreFiringWeight_Nom;
@@ -901,6 +919,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
       l1pre_dn = 1;
       l1pre_up = 1;
     }
+
 
     bool pnf = true;
 //    pnf = ProblematicEvent(inputfile, event);
@@ -919,6 +938,7 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
     {
       els_pt.push_back(Electron_pt[iE]); 
       els_eta.push_back(Electron_eta[iE]); 
+      els_deltaEtaSC.push_back(Electron_deltaEtaSC[iE]);	// CG, 260204
       els_phi.push_back(Electron_phi[iE]); 
       els_dz.push_back(Electron_dz[iE]);
       els_d0.push_back(Electron_dxy[iE]);
@@ -928,7 +948,8 @@ void process_nano(TString inputfile, TString outputdir, float sumWeights, TStrin
       els_reliso.push_back(Electron_pfRelIso03_all[iE]); 
       if(Electron_pt[iE]<20)  continue;           
       if(abs(Electron_eta[iE])>2.5)  continue;           
-      if((abs(Electron_eta[iE])>1.442) && (abs(Electron_eta[iE])<1.556)) continue;
+      if((abs(Electron_eta[iE]+Electron_deltaEtaSC[iE])>1.442) && (abs(Electron_eta[iE]+Electron_deltaEtaSC[iE])<1.556)) continue; // CG 260305 To veto the transition region
+//      if((abs(Electron_eta[iE])>1.442) && (abs(Electron_eta[iE])<1.556)) continue;						   // CG 260305 This is an original code
       //if(Electron_cutBased[iE]<3) continue;    // medium WP
       if(!Electron_mvaFall17V2noIso_WP90[iE]) continue;
       if(Electron_miniPFRelIso_all[iE]>0.1) continue; // miniso

@@ -25,14 +25,18 @@ if(datamc == "data"):
   elif year == "UL2017": inputdir="/data3/nanoprocessing/processed_241201_data/UL2017"
   elif year == "UL2018": inputdir="/data3/nanoprocessing/processed_241201_data/UL2018"
   elif year == "2022": inputdir="/data3/trigeff_test/processed_250402_trigeff_data/2022" #CG
+  elif year == "2023": inputdir="/data3/trigeff_test/processed_250402_trigeff_data/2023" #CG
+  elif year == "2024": inputdir="/data3/trigeff_test/processed_260325_trigeff_data/2024" #CG
   else:
     print("Wrong year --- Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 
 elif(datamc == "mc"):
-  if year == "UL2016_preVFP": inputdir="/data3/nanoprocessing/processed_241201/UL2016_preVFP"
-  elif year == "UL2016": inputdir="/data3/nanoprocessing/processed_241201/UL2016"
-  elif year == "UL2017": inputdir="/data3/nanoprocessing/processed_241201/UL2017"
-  elif year == "UL2018": inputdir="/data3/nanoprocessing/processed_241201/UL2018"
+  if year == "UL2016_preVFP": inputdir="/data3/trigeff_test/processed_260204_trigeff_mc/UL2016_preVFP"
+  elif year == "UL2016": inputdir="/data3/trigeff_test/processed_260204_trigeff_mc/UL2016"
+  elif year == "UL2017": inputdir="/data3/trigeff_test/processed_260204_trigeff_mc/UL2017"
+  elif year == "UL2018": inputdir="/data3/trigeff_test/processed_260204_trigeff_mc/UL2018"
+  elif year == "2023": inputdir="/data3/trigeff_test/processed_250922_trigeff_mc/2023"
+  elif year == "2024": inputdir="/data3/trigeff_test/processed_260108_trigeff_mc/2024"
   else:
     print("Wrong year --- Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 
@@ -57,14 +61,16 @@ for process in process_incl:
 
   slurm_file = open("/home/"+username+"/nanoprocessing/condor/submit_scripts/"+year+"/skim/slurm_"+proc+"_"+skim+".sh", "w")
   slurm_file.write("#!/bin/sh\n")
+  slurm_file.write("#SBATCH --time=7-00:00:00\n") # --time = day - hour:min:sec
   slurm_file.write("#SBATCH -J skim_"+year+"_"+skim+"_"+proc+"\n")
-  slurm_file.write("#SBATCH -N 1\n")
-  slurm_file.write("#SBATCH -n 1\n")
+#  slurm_file.write("#SBATCH -N 1\n")   # HY told this is not necessary
+#  slurm_file.write("#SBATCH -n 1\n")   # HY told this is not necessary
 #  slurm_file.write("#SBATCH --mem=1m\n")
   slurm_file.write("#SBATCH -o /home/"+username+"/nanoprocessing/condor/submit_scripts/"+year+"/skim/out/out_%x.o%j.txt\n")
   slurm_file.write("#SBATCH -e /home/"+username+"/nanoprocessing/condor/submit_scripts/"+year+"/skim/err/err_%x.e%j.txt\n")
   slurm_file.write("cd /home/"+username+"/nanoprocessing\n")
   slurm_file.write("echo $PWD\n")
-  slurm_file.write("srun ./skim.exe "+year+" "+proc+" "+skim+" "+"\n")
+#  slurm_file.write("srun ./skim.exe "+year+" "+proc+" "+skim+" "+"\n")
+  slurm_file.write("./skim.exe "+year+" "+proc+" "+skim+" "+"\n")
 
   slurm_file.close()

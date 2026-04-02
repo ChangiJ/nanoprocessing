@@ -135,84 +135,151 @@ void skimfile(TString year, TString process, TString skim)
     outputfile->Close();
 
     // move and remove files
-    if(skim=="rpvfitnbge0") {
+/*    if(skim=="rpvfitnbge0") {
       if(process.Contains("Run")) { // data
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_data/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
       else { // mc
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260204/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260204/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
+    }*/
+    if(skim=="rpvfitnbge0") {
+            if(process.Contains("Run")) { // data
+            cout << "... transferring output file" << endl;
+            cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260316_rpvfitnbge0_data/%s/%s/%s",
+                            filename.Data(), year.Data(), process.Data(), filename.Data()) << endl;
+
+            gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_260316_rpvfitnbge0_data/%s/%s",
+                                    year.Data(), process.Data()));
+
+            gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260316_rpvfitnbge0_data/%s/%s/%s",
+                                    filename.Data(), year.Data(), process.Data(), filename.Data()));
+
+            cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+            gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
+            }
+
+            else { // mc
+            cout << "... transferring output file" << endl;
+            cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260108_rpvfitnbge0_mc/%s/%s/%s",
+                            filename.Data(), year.Data(), process.Data(), filename.Data()) << endl;
+
+            gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_260108_rpvfitnbge0_mc/%s/%s",
+                                    year.Data(), process.Data()));
+
+            gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260108_rpvfitnbge0_mc/%s/%s/%s",
+                                    filename.Data(), year.Data(), process.Data(), filename.Data()));
+
+            cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+            gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
+            }
     }
     else if(skim=="dy"){
       if(process.Contains("Run")) { // data
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_dy_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_dy_data/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260320_dy_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+	gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_260320_dy_data/%s/%s",year.Data(), process.Data()));
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260320_dy_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
       else { // mc
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_dy/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_dy/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_251208_dy_mc/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+	gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_251208_dy_mc/%s/%s",year.Data(), process.Data()));
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_251208_dy_mc/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
     }
     else if(skim=="4top") {
       if(process.Contains("Run")) { // data
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_231020_4top_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_231020_4top_data/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_231020_4top_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_231020_4top_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
       else { // mc
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_231020_4top/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_231020_4top/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_231020_4top/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_231020_4top/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
     }
     else if(skim=="qcdfake") {
       if(process.Contains("Run")) { // data
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_qcdfake_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_qcdfake_data/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_qcdfake_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_qcdfake_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
       else { // mc
         cout << "... transferring output file" << endl;
-        cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-        gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()));
-        cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-        gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+        cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+        gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_qcdfake/%s/%s", filename.Data(), year.Data(), process.Data()));
+        cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+        gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
       }
     }
+    /*
     else if(skim=="trig") {
       cout << "... transferring output file" << endl;
-      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_250402_trigeff_data/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_250402_trigeff_data/%s/%s", filename.Data(), year.Data(), process.Data()));
+      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_mc/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_mc/%s/%s", filename.Data(), year.Data(), process.Data()));
       cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
       gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
 
     }
+    */
+    else if(skim=="trig") {
+	    if(process.Contains("Run")) { // data
+	    cout << "... transferring output file" << endl;
+	    cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_data/%s/%s/%s",
+			    filename.Data(), year.Data(), process.Data(), filename.Data()) << endl;
+
+	    gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_260325_trigeff_data/%s/%s",
+				    year.Data(), process.Data())); 
+
+	    gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_data/%s/%s/%s",
+				    filename.Data(), year.Data(), process.Data(), filename.Data()));
+
+	    cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+	    gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
+	    }
+
+	    else {
+	    cout << "... transferring output file" << endl;
+            cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_mc/%s/%s/%s",
+                            filename.Data(), year.Data(), process.Data(), filename.Data()) << endl;
+
+            gSystem->Exec(Form("mkdir -p /data3/trigeff_test/skimmed_260325_trigeff_mc/%s/%s",
+                                    year.Data(), process.Data()));
+
+            gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_260325_trigeff_mc/%s/%s/%s",
+                                    filename.Data(), year.Data(), process.Data(), filename.Data()));
+
+            cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+            gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
+	    }
+    }
+
     else if(skim=="hem") {
       cout << "... transferring output file" << endl;
-      cout << Form("... cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_data_hem/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
-      gSystem->Exec(Form("cp /data3/nanoprocessing/Running/%s /data3/nanoprocessing/skimmed_241201_data_hem/%s/%s", filename.Data(), year.Data(), process.Data()));
-      cout << Form("rm /data3/nanoprocessing/Running/%s", filename.Data()) << endl;
-      gSystem->Exec(Form("rm /data3/nanoprocessing/Running/%s", filename.Data()));
+      cout << Form("... cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_data_hem/%s/%s", filename.Data(), year.Data(), process.Data()) << endl;
+      gSystem->Exec(Form("cp /data3/trigeff_test/Running/%s /data3/trigeff_test/skimmed_241201_data_hem/%s/%s", filename.Data(), year.Data(), process.Data()));
+      cout << Form("rm /data3/trigeff_test/Running/%s", filename.Data()) << endl;
+      gSystem->Exec(Form("rm /data3/trigeff_test/Running/%s", filename.Data()));
 
     }
       delete outputfile;

@@ -25,17 +25,17 @@ if datamc == "data":
     print("Wrong year --- [Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 elif datamc == "mc":
   if skim == "rpvfitnbge0":
-    if year == "UL2016_preVFP": inputdir="/data3/nanoprocessing/skimmed_241201/UL2016_preVFP"
-    elif year == "UL2016": inputdir="/data3/nanoprocessing/skimmed_241201/UL2016"
-    elif year == "UL2017": inputdir="/data3/nanoprocessing/skimmed_241201/UL2017"
-    elif year == "UL2018": inputdir="/data3/nanoprocessing/skimmed_241201/UL2018"
+    if year == "UL2016_preVFP": inputdir="/data3/trigeff_test/skimmed_260204_rpvfitnbge0_mc/UL2016_preVFP"
+    elif year == "UL2016": inputdir="/data3/trigeff_test/skimmed_260204_rpvfitnbge0_mc/UL2016"
+    elif year == "UL2017": inputdir="/data3/trigeff_test/skimmed_260204_rpvfitnbge0_mc/UL2017"
+    elif year == "UL2018": inputdir="/data3/trigeff_test/skimmed_260204_rpvfitnbge0_mc/UL2018"
     else:
       print("Wrong year --- [Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
   else:
     if year == "UL2016_preVFP": inputdir="/data3/nanoprocessing/skimmed_241201_"+skim+"/UL2016_preVFP"
     elif year == "UL2016": inputdir="/data3/nanoprocessing/skimmed_241201_"+skim+"/UL2016"
     elif year == "UL2017": inputdir="/data3/nanoprocessing/skimmed_241201_"+skim+"/UL2017"
-    elif year == "UL2018": inputdir="/data3/nanoprocessing/skimmed_241201_"+skim+"/UL2018"
+    elif year == "UL2018": inputdir="/data3/trigeff_test/skimmed_260204_"+skim+"_mc/UL2018"
     else:
       print("Wrong year --- [Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 else:

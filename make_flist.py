@@ -27,6 +27,7 @@ if datamc == "data":
   elif year == "UL2017": inputdir="/data3/store/data/UL2017"
   elif year == "UL2018": inputdir="/data3/store/data/UL2018"
   elif year == "2022"  : inputdir="/data3/store/data/Run3/SingleMuonDataSet/2022" # CG added
+  elif year == "2024"  : inputdir="/data3/store/data/2024" # CG added (Muon)
   else:
     print("Wrong year --- [Pre Legacy: 2016, 2017, 2018] --- [Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 elif datamc == "mc":
@@ -37,7 +38,10 @@ elif datamc == "mc":
   elif year == "UL2016": inputdir="/data3/store/mc_JER/RunIISummer20UL16NanoAODv9"
   elif year == "UL2017": inputdir="/data3/store/mc_JER/RunIISummer20UL17NanoAODv9"
   elif year == "UL2018": inputdir="/data3/store/mc_JER/RunIISummer20UL18NanoAODv9"
-  # (CG memo) code line for 2022 has not been created
+  elif year == "2023": inputdir="/data3/store/mc/Run3Summer23NanoAODv12"
+  #elif year == "2023": inputdir="/data3/gen_rpv/store/mc/Run3Summer23NanoAODv12"
+  elif year == "2024": inputdir="/data3/store/mc/RunIII2024Summer24NanoAODv15"
+  #elif year == "2024": inputdir="/data3/store/mc/RunIII2024Summer24NanoAODv15"
   else:
     print("Wrong year --- [Pre Legacy: 2016, 2017, 2018] --- [Ultra Legacy: UL2016_preVFP, UL2016, UL2017, UL2018")
 else:
@@ -46,12 +50,15 @@ else:
 #########################################################
 
 process_incl = glob.glob(inputdir+"/*/")
+
 if datamc == "data":
   if year == "UL2016_preVFP": file_incl = glob.glob(inputdir+"/Run2016*/*/*/*HIPM*/*/*")
   elif year == "UL2016": file_incl = glob.glob(inputdir+"/Run2016*/*/*/UL2016*/*/*")
   elif year == "UL2017": file_incl = glob.glob(inputdir+"/Run2017*/*/*/*/*/*")
   elif year == "UL2018": file_incl = glob.glob(inputdir+"/Run2018*/*/*/*/*/*")
   elif year == "2022"  : file_incl = glob.glob(inputdir+"/Run2022*/*/*/*/*/*") # CG
+  elif year == "2023"  : file_incl = glob.glob(inputdir+"/Run2023*/*/*/*/*/*") # CG
+  elif year == "2024"  : file_incl = glob.glob(inputdir+"/Run2024*/*/*/*/*/*") # CG
   else: file_incl = glob.glob(inputdir+"/*/*/*/*/*/*")
 elif datamc == "mc":
   file_incl = glob.glob(inputdir+"/*/*/*/*/*")
@@ -93,9 +100,11 @@ for process in process_incl:
         #outputdir = "/data3/nanoprocessing/skimmed_241201_data_hem/"+year+"/"+outputdir_piece[1]
         #outputdir = "/data3/nanoprocessing/skimmed_241201_singlemu_data/"+year+"/"+outputdir_piece[1]
         #outputdir = "/data3/nanoprocessing/skimmed_241201_qcdfake_data/"+year+"/"+outputdir_piece[1]
+        #outputdir = "/data3/nanoprocessing/skimmed_241201_dy_data/"+year+"/"+outputdir_piece[1]
         #outputdir = "/data3/trigeff_test/processed_250402_trigeff_data/"+year+"/"+outputdir_piece[1]
-        outputdir = "/data3/trigeff_test/processed_250402_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
+        #outputdir = "/data3/trigeff_test/processed_250402_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
         #outputdir = "/data3/trigeff_test/skimmed_250402_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
+        outputdir = "/data3/trigeff_test/processed_260331_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
       elif datamc == "mc":
         #outputdir = "/data3/nanoprocessing/processed_230724/"+year+"/"+outputdir_piece[1]+"/"+outputdir_piece[2]+"/"+outputdir_piece[3]+"/"+outputdir_piece[4]
         #outputdir = "/data3/nanoprocessing/skimmed_230903_dy/"+year+"/"+outputdir_piece[1]
@@ -128,20 +137,34 @@ for process in process_incl:
         #outputdir = "/data3/nanoprocessing/norm_241201/"+year+"/"+outputdir_piece[1]
         #outputdir = "/data3/nanoprocessing/norm_241201_dy/"+year+"/"+outputdir_piece[1]
         #outputdir = "/data3/nanoprocessing/norm_250110/"+year+"/"+outputdir_piece[1]
-        outputdir = "/data3/trigeff_test/processed_250402_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
+        #outputdir = "/data3/nanoprocessing/norm_250110/"+year+"/"+outputdir_piece[1]
+        #outputdir = "/data3/trigeff_test/processed_250402_trigeff_data/"+year+"/"+outputdir_piece[1] #CG
+        #outputdir = "/data3/trigeff_test/processed_250820_trigeff_mc/"+year+"/"+outputdir_piece[1] #CG
+        outputdir = "/data3/trigeff_test/processed_260108_trigeff_mc/"+year+"/"+outputdir_piece[1] #CG
+        #outputdir = "/data3/trigeff_test/processed_251003_trigeff_mc/"+year+"/"+outputdir_piece[1] #CG
 
-      if not os.path.isdir(outputdir): os.makedirs(outputdir)  # if you do not have directory for outputfile, do uncomment this line
+    if not os.path.isdir(outputdir):
+        os.makedirs(outputdir)
 
 ############ make slurm file ############
   slurm_file.write("#!/bin/sh\n")
 #  slurm_file.write("#SBATCH --mem-per-cpu=8GB\n")
   slurm_file.write("#SBATCH -J "+year+"_"+proc+"\n")
-  slurm_file.write("#SBATCH -N 1\n")
-  slurm_file.write("#SBATCH -n 1\n")
+  slurm_file.write("#SBATCH --time=7-00:00:00\n")   # --time = day - hour:min:sec slurm_file.write("#SBATCH -J "+year+"_"+proc+"\n")
+# slurm_file.write("#SBATCH -N 1\n") # HY told this is not necessary
+# slurm_file.write("#SBATCH -n 1\n") # HY told this is not necessary
   slurm_file.write("#SBATCH -o /home/"+username+"/nanoprocessing/condor/submit_scripts/"+year+"/out/out_%x.o%j.txt\n")
   slurm_file.write("#SBATCH -e /home/"+username+"/nanoprocessing/condor/submit_scripts/"+year+"/err/err_%x.e%j.txt\n")
   slurm_file.write("cd /home/"+username+"/nanoprocessing\n")
-  slurm_file.write("srun ./process_nano.exe "+process+" "+outputdir+" "+proc+" flist_"+proc+".txt "+year+"\n")
+  if year == "2024":
+      slurm_file.write("./process_nano2024.exe "+process+" "+outputdir+" "+proc+" flist_"+proc+".txt "+year+"\n") # Run3
+  elif year == "2022" or year == "2023":
+      slurm_file.write("./process_nano_Run3.exe "+process+" "+outputdir+" "+proc+" flist_"+proc+".txt "+year+"\n") # Run3
+  else:
+      slurm_file.write("./process_nano.exe "+process+" "+outputdir+" "+proc+" flist_"+proc+".txt "+year+"\n") # Run2
+
+
+
 
 
 

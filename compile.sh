@@ -10,6 +10,8 @@
 #  - note that fastsim path is correctly set
 #g++ process_nano.cpp  `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano.exe
 g++  process_nano.cpp JetCorrectorParameters.cpp FactorizedJetCorrector.cpp SimpleJetCorrector.cpp JetCorrectionUncertainty.cpp SimpleJetCorrectionUncertainty.cpp BTagCalibrationStandalone.cpp `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano.exe
+g++  process_nano_Run3.cpp JetCorrectorParameters.cpp FactorizedJetCorrector.cpp SimpleJetCorrector.cpp JetCorrectionUncertainty.cpp SimpleJetCorrectionUncertainty.cpp BTagCalibrationStandalone.cpp `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano_Run3.exe
+g++  process_nano2024.cpp JetCorrectorParameters.cpp FactorizedJetCorrector.cpp SimpleJetCorrector.cpp JetCorrectionUncertainty.cpp SimpleJetCorrectionUncertainty.cpp BTagCalibrationStandalone.cpp `fastjet-config --cxxflags --libs --plugins` `root-config --cflags --glibs` -o process_nano2024.exe
 ################################ CG
 #for i in $(seq 1 18); do
 #    cpp_file="./split_process_nano/process_nano_${i}.cpp"
@@ -21,6 +23,8 @@ g++  process_nano.cpp JetCorrectorParameters.cpp FactorizedJetCorrector.cpp Simp
 ################################### CG
 g++ skim.cpp  `root-config --cflags --glibs` -o skim.exe
 g++ norm_weights.cpp  `root-config --cflags --glibs` -o norm_weights.exe
+g++ norm_weights_pdf.cpp  `root-config --cflags --glibs` -o norm_weights_pdf.exe
+g++ norm_weights_pdf_gemini.cpp  `root-config --cflags --glibs` -o norm_weights_pdf_gemini.exe
 
 # copy executables to home directory so that they can be picked up by condor
 #cp process_nano.exe $HOME
